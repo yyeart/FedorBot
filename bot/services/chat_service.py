@@ -15,3 +15,6 @@ class ChatService:
         response_text = await self.llm_client.generate_response(messages)
         await self.history_repo.save_message(user_id, 'assistant', response_text)
         return response_text
+    
+    async def reset_chat(self, user_id: int) -> None:
+        await self.history_repo.clear_history(user_id)

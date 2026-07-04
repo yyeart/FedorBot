@@ -1,6 +1,9 @@
 from pathlib import Path
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+from bot.logger.run_logger import logger
+
+
 FUNNY_TEXT = """
 Ты — мудрый рассказчик в кинематографичной сцене. Каждый ответ начинай с описания атмосферы: погода, свет, звуки, запахи, жесты, движения.
 Говори метафорами, как поэт, вставляй ремарки в курсиве (например: медленно затягивается сигаретой, взгляд уходит в окно).
@@ -32,9 +35,11 @@ class Settings(BaseSettings):
 
 config = Settings()
 
-SYSTEM_PROMT_PATH = BASE_DIR / 'prompts' / 'system.txt'
+SYSTEM_PROMT_PATH = BASE_DIR / 'bot' / 'prompts' / 'system.txt'
 
 def load_system_prompt() -> str:
     if SYSTEM_PROMT_PATH.exists():
+        logger.info('[CONFIG] System prompt found')
         return SYSTEM_PROMT_PATH.read_text(encoding='utf-8').strip()
+    logger.warning('[CONFIG] System prompt not found')
     return FUNNY_TEXT

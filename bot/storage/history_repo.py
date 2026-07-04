@@ -10,7 +10,7 @@ class HistoryRepository:
         with sqlite3.connect(self.db_path) as conn:
             cursor = conn.cursor()
             cursor.execute(
-                "INSERT INTO messages (user_id, role, content) VALUES (? ? ?)",
+                "INSERT INTO messages (user_id, role, content) VALUES (?, ?, ?)",
                 (user_id, role, content)
             )
             conn.commit()
@@ -44,4 +44,12 @@ class HistoryRepository:
                 f"AND created_at >= datetime('now', ?)", (user_id, time_filter)
             )
             return cursor.fetchone()[0]
+    
+    async def clear_history(self, user_id: int) -> None:
+        with sqlite3.connect(self.db_path) as conn:
+            cursor = conn.cursor()
+            cursor.execute(
+                "DELETE FROM messages WHERE user_id = ?", (user_id,)
+            )
+            conn.commit()
     

@@ -1,5 +1,5 @@
 from aiogram import Router, html
-from aiogram.filters import CommandStart
+from aiogram.filters import CommandStart, Command
 from aiogram.types import Message
 
 from bot.services.chat_service import ChatService
@@ -15,6 +15,11 @@ async def command_start_handler(message: Message) -> None:
         f'Я робот Федор (можно Федя или федёк), обладаю некоторым интеллектом.\n'
         f'Напиши мне че-нить и я попробую побеседовать'
     )
+
+@router.message(Command('clear'))
+async def command_clear_handler(message: Message, chat_service: ChatService) -> None:
+    await chat_service.reset_chat(message.from_user.id)
+    await message.answer('Наш диалог полностью вылетел из моей памяти...')
 
 @router.message()
 async def message_handler(message: Message, chat_service: ChatService) -> None:
